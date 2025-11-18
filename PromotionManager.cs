@@ -835,14 +835,83 @@ namespace DistinguishedServiceRedux
         /// <param name="campaignGameStarter"></param>
         public static void AddDialogs(CampaignGameStarter campaignGameStarter)
         {
-            campaignGameStarter.AddPlayerLine("companion_change_name_start", "hero_main_options", "companion_change_name_confirm", GameTexts.FindText("DistServ_dialog", "rename").ToString(), new(GetNamechangecondition), new(GetNamechanceconsequence), 100, null, null);
-            campaignGameStarter.AddDialogLine("companion_change_name_confirm", "companion_change_name_confirm", "hero_main_options", GameTexts.FindText("DistServ_dialog", "answer").ToString(), null, null, 100, null);
-            campaignGameStarter.AddPlayerLine("companion_transfer_start", "hero_main_options", "companion_transfer_confirm", GameTexts.FindText("DistServ_dialog", "transfer").ToString(), new(GetGiveCompToClanPartyCondition), new(GetGiveCompToClanPartyConsequence), 100, null, null);
-            campaignGameStarter.AddDialogLine("companion_transfer_confirm", "companion_transfer_confirm", "hero_main_options", GameTexts.FindText("DistServ_dialog", "answer").ToString(), null, null, 100, null);
-            campaignGameStarter.AddPlayerLine("companion_takeback_start", "hero_main_options", "companion_takeback_confirm", GameTexts.FindText("DistServ_dialog", "takeback").ToString(), new(GetTakeCompFromClanPartyCondition), new(GetTakeCompFromClanPartyConsequence), 100, null, null);
-            campaignGameStarter.AddDialogLine("companion_takeback_confirm", "companion_takeback_confirm", "hero_main_options", GameTexts.FindText("DistServ_dialog", "answer").ToString(), null, null, 100, null);
-            campaignGameStarter.AddPlayerLine("enemy_comp_recruit_1", "defeated_lord_answer", "companion_poach_confirm", GameTexts.FindText("DistServ_dialog", "poach").ToString(), new(PromotionManager.GetCapturedAIWandererCondition), null, 100, null, null); //new ConversationSentence.OnClickableConditionDelegate(CanConvertWanderer)
-            campaignGameStarter.AddDialogLine("enemy_comp_recruit_2", "companion_poach_confirm", "close_window", "{RECRUIT_RESPONSE}", null, null, 100, null);
+            campaignGameStarter.AddPlayerLine(
+                "companion_change_name_start",
+                "hero_main_options",
+                "companion_change_name_confirm",
+                GameTexts.FindText("DistServ_dialog", "rename").ToString(),
+                new(GetNamechangecondition),
+                new(GetNamechanceconsequence),
+                100,
+                null,
+                null
+                );
+            campaignGameStarter.AddDialogLine(
+                "companion_change_name_confirm",
+                "companion_change_name_confirm",
+                "hero_main_options",
+                GameTexts.FindText("DistServ_dialog", "answer").ToString(),
+                null,
+                null,
+                100,
+                null);
+            campaignGameStarter.AddPlayerLine(
+                "companion_transfer_start",
+                "hero_main_options",
+                "companion_transfer_confirm",
+                GameTexts.FindText("DistServ_dialog", "transfer").ToString(),
+                new(GetGiveCompToClanPartyCondition),
+                new(GetGiveCompToClanPartyConsequence),
+                100,
+                null,
+                null);
+            campaignGameStarter.AddDialogLine(
+                "companion_transfer_confirm",
+                "companion_transfer_confirm",
+                "hero_main_options",
+                GameTexts.FindText("DistServ_dialog", "answer").ToString(),
+                null,
+                null,
+                100,
+                null);
+            campaignGameStarter.AddPlayerLine(
+                "companion_takeback_start",
+                "hero_main_options",
+                "companion_takeback_confirm",
+                GameTexts.FindText("DistServ_dialog", "takeback").ToString(),
+                new(GetTakeCompFromClanPartyCondition),
+                new(GetTakeCompFromClanPartyConsequence),
+                100,
+                null,
+                null);
+            campaignGameStarter.AddDialogLine(
+                "companion_takeback_confirm",
+                "companion_takeback_confirm",
+                "hero_main_options",
+                GameTexts.FindText("DistServ_dialog", "answer").ToString(),
+                null,
+                null,
+                100,
+                null);
+            campaignGameStarter.AddPlayerLine(
+                "enemy_comp_recruit_1",
+                "defeated_lord_answer",
+                "companion_poach_confirm",
+                GameTexts.FindText("DistServ_dialog", "poach").ToString(),
+                new(PromotionManager.GetCapturedAIWandererCondition),
+                new(PromotionManager.JoinDefeatedWandererConsequence),
+                100,
+                null,
+                null);
+            campaignGameStarter.AddDialogLine(
+                "enemy_comp_recruit_2",
+                "companion_poach_confirm",
+                "close_window",
+                "{RECRUIT_RESPONSE}",
+                null,
+                null,
+                100,
+                null);
 
         }
 
@@ -974,111 +1043,113 @@ namespace DistinguishedServiceRedux
             }
             return hs;
         }
-
-        //your "values" align more closely to theirs
         /// <summary>
-        /// Condition for whether a captured enemy wanderer will consider switching sides if your "values" align more closely to theirs
+        /// check if the recruit conversation for captured wanderer should be shown up
         /// </summary>
         /// <returns></returns>
         private static bool GetCapturedAIWandererCondition()
         {
-            if (Hero.OneToOneConversationHero != null && Hero.OneToOneConversationHero.Clan != Clan.PlayerClan && Hero.OneToOneConversationHero.Occupation == Occupation.Wanderer)
+            return Hero.OneToOneConversationHero != null && Hero.OneToOneConversationHero.Clan != Clan.PlayerClan && Hero.OneToOneConversationHero.Occupation == Occupation.Wanderer;
+        }
+        /// <summary>
+        /// Check the royality and join into the player party if the check is passed.
+        /// </summary>
+        /// <returns></returns>
+        private static void JoinDefeatedWandererConsequence()
+        {
+            //get potential relation with player
+            float points = 0.0f;
+            float maxContrib = 0; //track highest contribution to points
+            float minContrib = 0; //track lowest, to set rejection text
+            int maxOne = 0;
+            int minOne = 0;
+            float temp = 0;
+            //calculating will like player for being better, not-calculating just vibesss
+            temp = MathF.Max(0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Calculating), 0.0f);
+            if (temp > maxContrib)
             {
-                //get potential relation with player
-                float points = 0.0f;
-                float maxContrib = 0; //track highest contribution to points
-                float minContrib = 0; //track lowest, to set rejection text
-                int maxOne = 0;
-                int minOne = 0;
-                float temp = 0;
-                //calculating will like player for being better, not-calculating just vibesss
-                temp = MathF.Max(0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Calculating), 0.0f);
-                if (temp > maxContrib)
+                maxOne = 1;
+            }
+            else if (temp < minContrib)
+            {
+                minOne = 1;
+            }
+            //impulsiveness
+            temp = MathF.Max(-0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Calculating), 0.0f);
+            if (temp > maxContrib)
+            {
+                maxOne = 5;
+            }
+            else if (temp < minContrib)
+            {
+                minOne = 5;
+            }
+            points += temp;
+            //honorable AI won't like idea of joining up with player
+            //dishonorable will prefer it
+            temp = -0.5f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Honor);
+            if (-temp > maxContrib)
+            {
+                maxOne = 2;
+            }
+            else if (temp < minContrib)
+            {
+                minOne = 2;
+            }
+            points += temp;
+            //Risk-taking AI will want to join
+            //risk-averse won't
+            temp = 0.5f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Generosity);
+            if (temp > maxContrib)
+            {
+                maxOne = 3;
+            }
+            else if (temp < minContrib)
+            {
+                minOne = 3;
+            }
+            points += temp;
+            //Valourous AI will think about how glorious it could be
+            temp = 0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Valor);
+            if (temp > maxContrib)
+            {
+                maxOne = 4;
+            }
+            else if (temp < minContrib)
+            {
+                minOne = 4;
+            }
+            points += temp;
+            bool success = MBRandom.RandomFloat < points;
+            if (success)
+            {
+                if (1 <= maxOne && maxOne <= 5)
                 {
-                    maxOne = 1;
-                }
-                else if (temp < minContrib)
-                {
-                    minOne = 1;
-                }
-                //impulsiveness
-                temp = MathF.Max(-0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Calculating), 0.0f);
-                if (temp > maxContrib)
-                {
-                    maxOne = 5;
-                }
-                else if (temp < minContrib)
-                {
-                    minOne = 5;
-                }
-                points += temp;
-                //honorable AI won't like idea of joining up with player
-                //dishonorable will prefer it
-                temp = -0.5f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Honor);
-                if (-temp > maxContrib)
-                {
-                    maxOne = 2;
-                }
-                else if (temp < minContrib)
-                {
-                    minOne = 2;
-                }
-                points += temp;
-                //Risk-taking AI will want to join
-                //risk-averse won't
-                temp = 0.5f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Generosity);
-                if (temp > maxContrib)
-                {
-                    maxOne = 3;
-                }
-                else if (temp < minContrib)
-                {
-                    minOne = 3;
-                }
-                points += temp;
-                //Valourous AI will think about how glorious it could be
-                temp = 0.25f * MBRandom.RandomFloatRanged(0.1f, 0.5f) * Hero.OneToOneConversationHero.GetTraitLevel(DefaultTraits.Valor);
-                if (temp > maxContrib)
-                {
-                    maxOne = 4;
-                }
-                else if (temp < minContrib)
-                {
-                    minOne = 4;
-                }
-                points += temp;
-                bool success = MBRandom.RandomFloat < points;
-                if (success)
-                {
-                    if (1 <= maxOne && maxOne <= 5)
-                    {
-                        MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_accept", $"00{maxOne}"));
-                    }
-                    else
-                    {
-                        MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_accept", "000"));
-                    }
-                    Hero.OneToOneConversationHero.ChangeState(Hero.CharacterStates.Active);
-                    AddCompanionAction.Apply(Clan.PlayerClan, Hero.OneToOneConversationHero);
-                    AddHeroToPartyAction.Apply(Hero.OneToOneConversationHero, MobileParty.MainParty, true);
-
-                    return true;
+                    MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_accept", $"00{maxOne}"));
                 }
                 else
                 {
-                    if (1 <= maxOne && maxOne <= 4)
-                    {
-                        MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_reject", $"00{maxOne}"));
-                    }
-                    else
-                    {
-                        MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_reject", "000"));
-                    }
-                    return true;
+                    MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_accept", "000"));
+                }
+                PromotionManager.JoinDefeatedIntoParty();
+            }
+            else
+            {
+                if (1 <= maxOne && maxOne <= 4)
+                {
+                    MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_reject", $"00{maxOne}"));
+                }
+                else
+                {
+                    MBTextManager.SetTextVariable("RECRUIT_RESPONSE", GameTexts.FindText("DistServ_comment_reject", "000"));
                 }
             }
-            return false;
         }
-
+        private static void JoinDefeatedIntoParty()
+        {
+            Hero.OneToOneConversationHero.ChangeState(Hero.CharacterStates.Active);
+            AddCompanionAction.Apply(Clan.PlayerClan, Hero.OneToOneConversationHero);
+            AddHeroToPartyAction.Apply(Hero.OneToOneConversationHero, MobileParty.MainParty, true);
+        }
     }
 }

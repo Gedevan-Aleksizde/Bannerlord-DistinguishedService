@@ -414,8 +414,8 @@
   <string id="DistServ_name_format_culture_nankai.niomon" text="{=mr3aw1IbV}{FIRSTNAME} the Adamantine Gate"/>
   <string id="DistServ_name_format_culture_nankai.notora" text="{=PMJ7vEDiK}{FIRSTNAME} the Wild Tiger"/>
   <string id="DistServ_name_format_culture_nankai.dekibito" text="{=oJvnHHdpJ}{FIRSTNAME} the Superior"/> <!-- dekibito -->
-  <string id="DistServ_name_format_culture_nankai.himewakago" text="{=YKAGAkSnz}{FIRSTNAME} the Girly-Little-Prince"/> <!-- hime-wakago, girly young boy -->
-  <string id="DistServ_name_format_culture_nankai.oniwakago" text="{=gIYetGfa0}{FIRSTNAME} the Demonic-Little-Prince"/> <!-- oni-wakago, demonic young boy -->
+  <string id="DistServ_name_format_culture_nankai.himewako" text="{=YKAGAkSnz}{FIRSTNAME} the Girly-Little-Prince"/> <!-- hime-wakago, girly young boy -->
+  <string id="DistServ_name_format_culture_nankai.oniwako" text="{=gIYetGfa0}{FIRSTNAME} the Demonic-Little-Prince"/> <!-- oni-wakago, demonic young boy -->
   <string id="DistServ_name_format_culture_nankai.sanshu" text="{=kpwweVnrp}{FIRSTNAME} of Sanshū"/>
   <string id="DistServ_name_format_culture_nankai.kishu" text="{=EfxfEyW4j}{FIRSTNAME} of Kishū"/>
   <string id="DistServ_name_format_culture_nankai.tosa" text="{=rAWF633uy}{FIRSTNAME} of Tosa"/>
