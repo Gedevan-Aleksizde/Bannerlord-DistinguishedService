@@ -1,4 +1,5 @@
 ﻿using MathNet.Numerics.Random;
+using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
@@ -89,50 +90,54 @@ namespace DistinguishedServiceRedux.ext
             hero.DistributeUnspentFocusPoints();
             hero.SelectPerks();
         }
+        /// <summary>
+        /// distribute all unspent attribute points ordered by maximal of the related skill points
+        /// </summary>
+        /// <param name="hero"></param>
         private static void DistributeUnspentAttributePoints(this Hero hero)
         {
             while (hero.HeroDeveloper.UnspentAttributePoints > 0)
             {
                 CharacterAttribute? characterAttribute = null;
-                float num = float.MinValue;
-                foreach (CharacterAttribute item in Attributes.All)
+                float previousMaxValue = float.MinValue;
+                foreach (CharacterAttribute attr in Attributes.All)
                 {
-                    int attributeValue = hero.GetAttributeValue(item);
+                    int attributeValue = hero.GetAttributeValue(attr);
                     if (attributeValue >= Campaign.Current.Models.CharacterDevelopmentModel.MaxAttribute)
                     {
                         continue;
                     }
-                    float num2 = 0f;
+                    float value = 0f;
                     if (attributeValue == 0)
                     {
-                        num2 = float.MaxValue;
+                        value = float.MaxValue;
                     }
                     else
                     {
-                        foreach (SkillObject skill in item.Skills)
+                        foreach (SkillObject skill in Skills.All.Where(x => new List<CharacterAttribute>(x.Attributes).Contains(attr)))
                         {
-                            float num3 = MathF.Max(0f, (float)(75 + hero.GetSkillValue(skill)) - Campaign.Current.Models.CharacterDevelopmentModel.CalculateLearningLimit(attributeValue, hero.HeroDeveloper.GetFocus(skill), null).ResultNumber);
-                            num2 += num3;
+                            float skillPointMargin = MathF.Max(0f, (float)(75 + hero.GetSkillValue(skill)) - Campaign.Current.Models.CharacterDevelopmentModel.CalculateLearningLimit(hero.CharacterAttributes, hero.HeroDeveloper.GetFocus(skill), skill).ResultNumber);
+                            value += skillPointMargin;
                         }
-                        int num4 = 1;
-                        foreach (CharacterAttribute item2 in Attributes.All)
+                        int maxOtherAttibute = 1;
+                        foreach (CharacterAttribute attr2 in Attributes.All)
                         {
-                            if (item2 != item)
+                            if (attr2 != attr)
                             {
-                                int attributeValue2 = hero.GetAttributeValue(item2);
-                                if (num4 < attributeValue2)
+                                int attributeValue2 = hero.GetAttributeValue(attr2);
+                                if (maxOtherAttibute < attributeValue2)
                                 {
-                                    num4 = attributeValue2;
+                                    maxOtherAttibute = attributeValue2;
                                 }
                             }
                         }
-                        float num5 = MathF.Sqrt((float)num4 / (float)attributeValue);
-                        num2 *= num5;
+                        float relativeAttributeFactor = MathF.Sqrt((float)maxOtherAttibute / (float)attributeValue);
+                        value *= relativeAttributeFactor;
                     }
-                    if (num2 > num)
+                    if (value > previousMaxValue)
                     {
-                        num = num2;
-                        characterAttribute = item;
+                        previousMaxValue = value;
+                        characterAttribute = attr;
                     }
                 }
                 if (characterAttribute != null)
@@ -142,25 +147,27 @@ namespace DistinguishedServiceRedux.ext
                 }
                 break;
             }
-
         }
+        /// <summary>
+        /// Distribute all the unspent focus points depending on the skill learning limits
+        /// </summary>
+        /// <param name="hero"></param>
         private static void DistributeUnspentFocusPoints(this Hero hero)
         {
             while (hero.HeroDeveloper.UnspentFocusPoints > 0)
             {
                 SkillObject? skillObject = null;
                 float num = float.MinValue;
-                foreach (SkillObject item in Skills.All)
+                foreach (SkillObject so in Skills.All)
                 {
-                    if (hero.HeroDeveloper.CanAddFocusToSkill(item))
+                    if (hero.HeroDeveloper.CanAddFocusToSkill(so))
                     {
-                        int attributeValue = hero.GetAttributeValue(item.CharacterAttribute);
-                        int focus = hero.HeroDeveloper.GetFocus(item);
-                        float num2 = (float)hero.GetSkillValue(item) - Campaign.Current.Models.CharacterDevelopmentModel.CalculateLearningLimit(attributeValue, focus, null).ResultNumber;
+                        int focus = hero.HeroDeveloper.GetFocus(so);
+                        float num2 = (float)hero.GetSkillValue(so) - Campaign.Current.Models.CharacterDevelopmentModel.CalculateLearningLimit(hero.CharacterAttributes, focus, so).ResultNumber;
                         if (num2 > num)
                         {
                             num = num2;
-                            skillObject = item;
+                            skillObject = so;
                         }
                     }
                 }
