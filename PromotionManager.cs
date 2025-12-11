@@ -21,6 +21,7 @@ using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
+using TaleWorlds.Core.ImageIdentifiers;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 using TaleWorlds.ObjectSystem;
@@ -132,7 +133,7 @@ namespace DistinguishedServiceRedux
             {
                 if (MobileParty.MainParty.MemberRoster.Contains(characters[q]))
                 {
-                    ies.Add(new((object)characters[q], characters[q].Name.ToString(), new(CharacterCode.CreateFrom((BasicCharacterObject)characters[q])), true, GameTexts.FindText("DistServ_tip", "killcount").SetTextVariable("COUNT", kills[q]).ToString()));
+                    ies.Add(new((object)characters[q], characters[q].Name.ToString(), new CharacterImageIdentifier(CharacterCode.CreateFrom((BasicCharacterObject)characters[q])), true, GameTexts.FindText("DistServ_tip", "killcount").SetTextVariable("COUNT", kills[q]).ToString()));
                 }
             }
             return ies;
@@ -696,7 +697,8 @@ namespace DistinguishedServiceRedux
 
         /// <summary>
         /// Initializes Hero object from a base characterObject
-        /// Creates instance from a wanderer template, decide the name, add default equipments, and have it join the party
+        /// Creates instance from a wanderer template, decide the name, add default equipments, and have it join the party.
+        /// In v1.3.x, (CharacterObject)co.Culture.*template.GetRandom... is removed. So this method is replaced with MBObjectManager.GetObjectTypeList with the Linq methods.
         /// </summary>
         /// <param name="baseCharacter"></param>
         /// <param name="party"></param> you should null if the target party is the player's party
@@ -707,19 +709,19 @@ namespace DistinguishedServiceRedux
             bool isPlayerCase = party == MobileParty.MainParty || party == null;
             MobileParty targetParty = isPlayerCase ? MobileParty.MainParty : party;
             Hero partyLeader = (isPlayerCase ? Hero.MainHero : party?.LeaderHero) ?? throw new NullReferenceException();
-            CharacterObject wanderer = baseCharacter.Culture.NotableAndWandererTemplates.GetRandomElementWithPredicate<CharacterObject>((Func<CharacterObject, bool>)(x => x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale && x.CivilianEquipments != null));
+            CharacterObject wanderer = MBObjectManager.Instance.GetObjectTypeList<CharacterObject>().Where(x => x.Culture == baseCharacter.Culture && x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale && x.CivilianEquipments != null).GetRandomElementInefficiently();
             if (wanderer == null)
             {
                 if (Settings.Instance.ShowCautionText)
                     InformationManager.DisplayMessage(new(
                         GameTexts.FindText("DistServ_Caution", "009nowanderer").SetTextVariable("CULTURE", baseCharacter.Culture.Name).ToString(), Colors.Yellow));
-                wanderer = CharacterObject.PlayerCharacter.Culture.NotableAndWandererTemplates.GetRandomElementWithPredicate<CharacterObject>((Func<CharacterObject, bool>)(x => x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale && x.CivilianEquipments != null));
+                wanderer = MBObjectManager.Instance.GetObjectTypeList<CharacterObject>().Where(x => x.Culture == CharacterObject.PlayerCharacter.Culture && x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale && x.CivilianEquipments != null).GetRandomElementInefficiently();
             }
             if (wanderer == null)
             {
                 if (Settings.Instance.ShowCautionText)
                     InformationManager.DisplayMessage(new(GameTexts.FindText("DistServ_Warn", "010templete").ToString(), Colors.Red));
-                wanderer = CharacterObject.PlayerCharacter.Culture.NotableAndWandererTemplates.GetRandomElementWithPredicate<CharacterObject>((Func<CharacterObject, bool>)(x => x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale));
+                wanderer = MBObjectManager.Instance.GetObjectTypeList<CharacterObject>().Where(x => x.Culture == CharacterObject.PlayerCharacter.Culture && x.Occupation == Occupation.Wanderer && x.IsFemale == baseCharacter.IsFemale).GetRandomElementInefficiently();
             }
             if (wanderer == null)
             {
@@ -1019,7 +1021,7 @@ namespace DistinguishedServiceRedux
             {
                 if ((!isMainPartyRequired) || (isMainPartyRequired && MobileParty.MainParty.MemberRoster.Contains(co)))
                 {
-                    ies.Add(new((object)co, co.Name.ToString(), new(CharacterCode.CreateFrom((BasicCharacterObject)co)), true, " kills"));
+                    ies.Add(new((object)co, co.Name.ToString(), new CharacterImageIdentifier(CharacterCode.CreateFrom((BasicCharacterObject)co)), true, " kills"));
                 }
             }
             return ies;
