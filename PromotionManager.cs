@@ -1051,7 +1051,7 @@ namespace DistinguishedServiceRedux
         /// <returns></returns>
         private static bool GetCapturedAIWandererCondition()
         {
-            return Hero.OneToOneConversationHero != null && Hero.OneToOneConversationHero.Clan != Clan.PlayerClan && Hero.OneToOneConversationHero.Occupation == Occupation.Wanderer;
+            return Hero.OneToOneConversationHero != null && Hero.OneToOneConversationHero.Clan != Clan.PlayerClan && Hero.OneToOneConversationHero.Occupation == Occupation.Wanderer && Hero.OneToOneConversationHero?.Clan?.Kingdom != Clan.PlayerClan?.Kingdom;
         }
         /// <summary>
         /// Check the royality and join into the player party if the check is passed.
