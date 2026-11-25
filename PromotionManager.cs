@@ -28,7 +28,7 @@ using TaleWorlds.ObjectSystem;
 
 namespace DistinguishedServiceRedux
 {
-    class PromotionManager
+    partial class PromotionManager
     {
         private Random rng;
         public static PromotionManager? __instance = null; // TODO: really needed?
@@ -262,7 +262,7 @@ namespace DistinguishedServiceRedux
         /// <param name="baseCharacter"></param>
         /// <param name="kills"></param>
         /// <param name="pickSkills"></param>
-        public void PromoteUnit(CharacterObject baseCharacter, int kills = -1, bool pickSkills = true)
+        public bool PromoteUnit(CharacterObject baseCharacter, int kills = -1, bool pickSkills = true)
         {
             Hero specialHero;
             try
@@ -270,15 +270,16 @@ namespace DistinguishedServiceRedux
                 CharacterObject newcharacterObj = Game.Current.ObjectManager.GetObject<CharacterObject>(baseCharacter.StringId);
                 if (newcharacterObj == null)
                 {
-                    return;
+                    return false;
                 }
                 specialHero = this.InitializePromotedHero(newcharacterObj);
             }
             catch (NullReferenceException)
             {
-                return;
+                return false;
             }
             this.SetHeroParams(specialHero, baseCharacter.Name, kills, null);
+            return true;
         }
         internal void SetHeroParams(Hero hero, TextObject prevName, int kills = -1, Hero? partyLeader = null)
         {
@@ -476,49 +477,6 @@ namespace DistinguishedServiceRedux
                 list[k] = list[n];
                 list[n] = value;
             }
-        }
-
-        /// <summary>
-        /// if you recruit a qualified unit, turn them into a hero immediately
-        /// </summary>
-        /// <param name="troop"></param>
-        /// <param name="amount"></param>
-        public void RecruitAsHero(CharacterObject troop, int amount)
-        {
-            if (!IsSoldierQualified(troop) || !MobileParty.MainParty.MemberRoster.Contains(troop))
-                return;
-            for (int i = 0; i < amount; i++)
-            {
-                if (!Settings.Instance.IgnoreCompanionLimit && Clan.PlayerClan.Companions.Count >= Clan.PlayerClan.CompanionLimit)
-                {
-                    MobileParty.MainParty.MemberRoster.RemoveTroop(troop, i);
-                    return;
-                }
-                PromotionManager.__instance.PromoteUnit(troop);
-            }
-            MobileParty.MainParty.MemberRoster.RemoveTroop(troop, amount);
-        }
-
-        /// <summary>
-        /// for upgraded units
-        /// </summary>
-        /// <param name="upgradeFromTroop"></param>
-        /// <param name="upgradeToTroop"></param>
-        /// <param name="number"></param>
-        public void UpgradeToHero(CharacterObject upgradeFromTroop, CharacterObject upgradeToTroop, int number)
-        {
-            if (!IsSoldierQualified(upgradeToTroop))
-                return;
-            for (int i = 0; i < number; i++)
-            {
-                if (!Settings.Instance.IgnoreCompanionLimit && Clan.PlayerClan.Companions.Count >= Clan.PlayerClan.CompanionLimit)
-                {
-                    MobileParty.MainParty.MemberRoster.RemoveTroop(upgradeToTroop, i);
-                    return;
-                }
-                PromotionManager.__instance.PromoteUnit(upgradeToTroop);
-            }
-            MobileParty.MainParty.MemberRoster.RemoveTroop(upgradeToTroop, number);
         }
 
         /// <summary>

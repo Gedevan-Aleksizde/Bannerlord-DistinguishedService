@@ -43,8 +43,8 @@
     <string id="UiL3DpJrV1" text="If enabled, the newly-generated hero's perks are fill in automatically. The default is disabled." />
     <string id="3Un7BjHKu" text="Max. Companions In NPC Parties" />
     <string id="dNmMyhjfih" text="The maximum allowed number of promoted companions per NPC clan party." />
-    <string id="SzH0vFGPO" text="Upgrade To Hero" />
-    <string id="ZKYkuUYKTQ" text="If enabled, nomination functionality so that when a unit is upgraded to Eligible Tier they automatically become a hero. Pairs best with high Eligible Tier value, and high lethality. Deafault is disabled." />
+    <string id="DSR_ef24a8990a" text="Automatic Promotion to Companion" />
+    <string id="DSR_1fdb9781fd" text="Automatically promote all eligible soldiers to companions when recruited or upgraded, regardless of battle performance. Disabled by default." />
     <!-- #region not used -->
     <string id="608lhFGxj" text="Remove Wanderers from Tavern" />
     <string id="7kBlaqT7Zg" text="If enabled, Remove Wanderers from Tavern. The default is disabled." />

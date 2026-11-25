@@ -101,7 +101,7 @@ namespace DistinguishedServiceRedux.settings
         [SettingPropertyBool("{=v71F1OBfOf}Show Warnings", Order = 0, RequireRestart = false, HintText = "{=lVB5RJoCDm}If disabled, the system warning messages are hidden. Default is enabled.")] // inverted default value to avoid confusion
         public bool ShowCautionText { get; set; } = true;  // disable_caution_text
         [SettingPropertyGroup("{=ASqPAFgkE}Misc", GroupOrder = 3)]
-        [SettingPropertyBool("{=SzH0vFGPO}Upgrade To Hero", Order = 1, RequireRestart = false, HintText = "{=ZKYkuUYKTQ}If enabled, nomination functionality so that when a unit is upgraded to Eligible Tier they automatically become a hero. Pairs best with high Eligible Tier value, and high lethality. Deafault is disabled.")]
+        [SettingPropertyBool("{=DSR_ef24a8990a}Automatic Promotion to Companion", Order = 1, RequireRestart = false, HintText = "{=DSR_1fdb9781fd}Automatically promote all eligible soldiers to companions when recruited or upgraded, regardless of battle performance. Disabled by default.")]
         public bool UpgradeToHero { get; set; } = false; // upgrade_to_hero
 
         public override IEnumerable<ISettingsPreset> GetBuiltInPresets()

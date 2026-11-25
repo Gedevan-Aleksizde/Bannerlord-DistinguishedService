@@ -51,14 +51,6 @@ namespace DistinguishedServiceRedux
                 //ai gaining companions
                 CampaignEvents.MapEventEnded.AddNonSerializedListener((object)this, new Action<MapEvent>(_pm.MapEventEnded));
 
-                //for alternative nomination behaviour
-                if (Settings.Instance.UpgradeToHero)
-                {
-                    CampaignEvents.PlayerUpgradedTroopsEvent.AddNonSerializedListener(this, new Action<CharacterObject, CharacterObject, int>(_pm.UpgradeToHero));
-                    CampaignEvents.OnUnitRecruitedEvent.AddNonSerializedListener(this, new Action<CharacterObject, int>(_pm.RecruitAsHero));
-
-                }
-
                 InformationManager.DisplayMessage(new InformationMessage(GameTexts.FindText("DistServ_Info", "loaded").ToString(), Colors.White));
             }
             catch (Exception ex)
@@ -90,12 +82,6 @@ namespace DistinguishedServiceRedux
 
                 //ai gaining companions
                 CampaignEvents.MapEventEnded.AddNonSerializedListener((object)this, new Action<MapEvent>(_pm.MapEventEnded));
-
-                if (Settings.Instance.UpgradeToHero)
-                {
-                    CampaignEvents.PlayerUpgradedTroopsEvent.AddNonSerializedListener(this, new Action<CharacterObject, CharacterObject, int>(_pm.UpgradeToHero));
-                    CampaignEvents.OnUnitRecruitedEvent.AddNonSerializedListener(this, new Action<CharacterObject, int>(_pm.RecruitAsHero));
-                }
 
                 if (!reload)
                     InformationManager.DisplayMessage(new InformationMessage(GameTexts.FindText("DistServ_Info", "loaded").ToString(), Colors.White));

@@ -128,6 +128,12 @@ namespace DistinguishedServiceRedux
         {
             CampaignEvents.OnMissionStartedEvent.AddNonSerializedListener((object)this, new Action<IMission>(this.FindBattle));
             CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener((object)this, new Action<CampaignGameStarter>(PromotionManager.AddDialogs));
+            // Register once per campaign behavior, rather than in both start/load hooks.
+            // The handlers read the current setting when each event is dispatched.
+            CampaignEvents.PlayerUpgradedTroopsEvent.AddNonSerializedListener(this,
+                (fromTroop, toTroop, number) => PromotionManager.__instance?.UpgradeToHero(fromTroop, toTroop, number));
+            CampaignEvents.OnUnitRecruitedEvent.AddNonSerializedListener(this,
+                (troop, amount) => PromotionManager.__instance?.RecruitAsHero(troop, amount));
         }
         public override void SyncData(IDataStore dataStore)
         {
