@@ -44,7 +44,7 @@
     <string id="3Un7BjHKu" text="Max. Companions In NPC Parties" />
     <string id="dNmMyhjfih" text="The maximum allowed number of promoted companions per NPC clan party." />
     <string id="DSR_ef24a8990a" text="Automatic Promotion to Companion" />
-    <string id="DSR_1fdb9781fd" text="Automatically promote all eligible soldiers to companions when recruited or upgraded, regardless of battle performance. Disabled by default." />
+    <string id="DSR_99562e89e7" text="Automatically promote all eligible soldiers to companions when recruited or upgraded, regardless of battle performance. A high minimum tier and a high death rate are recommended. Disabled by default." />
     <!-- #region not used -->
     <string id="608lhFGxj" text="Remove Wanderers from Tavern" />
     <string id="7kBlaqT7Zg" text="If enabled, Remove Wanderers from Tavern. The default is disabled." />
