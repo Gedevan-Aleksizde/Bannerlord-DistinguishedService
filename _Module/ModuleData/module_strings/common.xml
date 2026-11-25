@@ -52,6 +52,7 @@
   <string id="DistServ_dialog.takeback" text="{=faB64807}I wish to reassign heroes in your party..."/>
   <string id="DistServ_dialog.poach" text="{=b8D92710}After this defeat, are you sure you wouldn't rather work for me?"/>
   <string id="DistServ_dialog.answer" text="{=5A92Dd21}That is all."/>
+  <string id="DistServ_dialog.rescue" text="{=DSR_a49e8c21b7}What's happening? Am I free?"/>
   <string id="DistServ_inquiry_title.trsfhero" text="{=1f94d05e}Transfer Heroes"/>
   <string id="DistServ_inquiry_text.trsfhero" text="{=3A704181}You can select who to assign to {HERO}'s party"/>
   <string id="DistServ_inquiry_title.distinguished" text="{=a62e65a5}Distringuished Soldiers"/>

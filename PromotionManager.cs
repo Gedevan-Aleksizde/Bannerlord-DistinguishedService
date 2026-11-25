@@ -837,6 +837,8 @@ namespace DistinguishedServiceRedux
         /// <param name="campaignGameStarter"></param>
         public static void AddDialogs(CampaignGameStarter campaignGameStarter)
         {
+            PromotedHeroRescueDialogs.AddDialogs(campaignGameStarter);
+
             campaignGameStarter.AddPlayerLine(
                 "companion_change_name_start",
                 "hero_main_options",

@@ -4,6 +4,7 @@
     <tag language="English"/>
   </tags>
   <strings>
+    <string id="DSR_a49e8c21b7" text="What's happening? Am I free?"/>
     <string id="06e8ea79" text="ERROR 001: Could not serialize Settings.xml: {ERROR} Using default values!" /> <!-- not used -->
     <string id="725b4401" text="ERROR 002: NPC Party's companions have been disabled for now!" />
     <string id="1FBdEE9F" text="ERROR 003: Serialized Listener for MapEventEnded could not be created. NPC Party's Promotion chance reset to 0." />
