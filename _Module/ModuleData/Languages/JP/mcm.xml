@@ -4,13 +4,13 @@
     <tag language="日本語"/>
   </tags>
   <strings>
-    <string id="KAgbRWUNn" text="昇進の条件"/>
+    <string id="KAgbRWUNn" text="抜擢の条件"/>
     <string id="Lwt72jlJJ" text="スキル"/>
     <string id="R9S8x4TCU" text="NPC部隊"/>
     <string id="ASqPAFgkE" text="その他"/>
     <string id="xwNNXlGcq" text="仲間の数の上限"/>
-    <string id="iA1lzksGd" text="昇進費用"/>
-    <string id="PWcgmYKdm0" text="兵士を新たに仲間に昇進させるために必要な費用です。毎日の賃金には影響しません。デフォルトは「0」です。"/>
+    <string id="iA1lzksGd" text="抜擢費用"/>
+    <string id="PWcgmYKdm0" text="兵士を新たに仲間に抜擢させるために必要な費用です。毎日の賃金には影響しません。デフォルトは「0」です。"/>
     <string id="IraZX6JYH" text="候補者の最大数"/>
     <string id="xkVDlk1N1V" text="各戦闘ごとに抜擢候補となる兵士の最大値です。"/>
     <string id="Rw8hDdgtq" text="最小Tier"/>
@@ -43,8 +43,8 @@
     <string id="UiL3DpJrV1" text="有効にすると、抜擢された仲間はパークスキルが選択された状態で加入します。デフォルトは「無効」です。"/>
     <string id="3Un7BjHKu" text="NPC部隊の最大仲間上限"/>
     <string id="dNmMyhjfih" text="NPCクランの部隊が抜擢する仲間の人数の最大値です。"/>
-    <string id="DSR_ef24a8990a" text="仲間への自動昇格"/>
-    <string id="DSR_99562e89e7" text="抜擢条件を満たす兵士を全て、雇用・アップグレード時に自動で仲間に昇格させます。戦闘成績は問いません。デフォルトは「無効」です。"/>
+    <string id="DSR_ef24a8990a" text="自動抜擢"/>
+    <string id="DSR_99562e89e7" text="抜擢条件を満たす兵士を全て、雇用・アップグレード時に自動で仲間に抜擢します。戦闘成績は問いません。デフォルトは「無効」です。"/>
     <!-- #region 未実装のため使用していない -->
     <string id="608lhFGxj" text="酒場に放浪者を登場させない"/>
     <string id="7kBlaqT7Zg" text="有効にすると、酒場に放浪者を登場させません。デフォルトは「無効」です。"/>
