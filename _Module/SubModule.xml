@@ -1,16 +1,16 @@
 ﻿<Module>
   <Name value="Distinguished Service - Redux"/>
   <Id value="DistinguishedServiceRedux"/>
-  <Version value="v1.7.2"/>
+  <Version value="v1.7.3"/>
   <SingleplayerModule value="true"/>
   <MultiplayerModule value="false"/>
   <DependedModules>
-    <DependedModule Id="Native" DependentVersion="1.5.7" Optional="false"/>
-    <DependedModule Id="SandBoxCore" DependentVersion="1.5.7" Optional="false"/>
-    <DependedModule Id="Sandbox" DependentVersion="1.5.7" Optional="false"/>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7" Optional="false"/>
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7" Optional="false"/>
   </DependedModules>
   <DependedModuleMetadatas>
-    <DependedModuleMetadata id="Bannerlord.MBOptionScreen" order="LoadBeforeThis" optional="true" version="5.*" />
+    <DependedModuleMetadata id="Bannerlord.MBOptionScreen" order="LoadBeforeThis" optional="true" version="v5.*" />
     <DependedModuleMetadata id="DistinguishedService" incompatible="true" />
     <DependedModuleMetadata id="DistinguishedService110" incompatible="true" />
     <DependedModuleMetadata id="DistinguishedService116" incompatible="true" />
